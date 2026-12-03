@@ -5,17 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stornalism</title>
     <link rel="stylesheet" href="./static/css/styles.css">
+    <script src="./static/js/loadingScreen.js"></script>
 </head>
 <body>
+    <div class="loading-screen">
+        <img src="./assets/icon/favicon_io/android-chrome-192x192.png" alt="favicon" class="loading-image">
+        <h1>Stornalism</h1>
+        <p>Hanya web untuk tenang</p>
+    </div>
     <header>
         <div class="header-container">
             <div></div>
             <ul>
                 <li><a href="#"><span class="obj-target">Home</span></a></li>
-                    <li><a href="#" class="link-target">Menu</a></li>
-                    <li><a href="#" class="link-target">About</a></li>
-                    <li><a href="#" class="link-target">Service</a></li>
-                    <li><a href="#" class="link-target">Contact</a></li>
+                    <li class="dropdown1"><a href="#" class="link-target">Menu</a>
+                        <div class="dropdown-menu">
+                            <a href="./index.html">Home</a>
+                            <a href="./menulis.html">Menulis</a>
+                            <a href="./music.html">Music</a>
+                        </div>
+                    </li>
+                    <li><a href="./about.html" class="link-target">About</a></li>
+                    <li><abbr title="fitur belum tersedia"><a href="#" class="link-target">Service</a></abbr></li>
+                    <li><abbr title="fitur belum tersedia"><a href="#" class="link-target">Contact</a></abbr></li>
             </ul>
         </div>
     </header>
@@ -31,7 +43,7 @@
                     <ul>
                         <li style="background: linear-gradient(to right, #EDDA5E, #71951E);
                         box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25); padding: 10px;"><a href="./menulis.html">Mulai Menulis</a></li>
-                        <li style="border: 2px solid #71951E; padding: 11px;"><a href="#">Dengarkan Musik</a></li>
+                        <li style="border: 2px solid #71951E; padding: 11px;"><a href="./music.html">Dengarkan Musik</a></li>
                     </ul>
                 </div>
             </div>

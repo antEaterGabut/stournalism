@@ -1,37 +1,229 @@
-.music-link {
-    display: inline-block;
+@import url('https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=Bilbo+Swash+Caps&family=Bpmf+Huninn&family=Comic+Relief:wght@400;700&family=Imprima&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Josefin Sans', sans-serif;
 }
 
-.music-list {
-    display: none;
-    position: absolute;
-    border-radius: 15px;
-    background-color: #8ECA3C;
-    padding: 10px;
-    opacity: 0.9;
-    left: 100px;
-    box-shadow: 0px 8px 16px 0px rgba(156, 23, 244, 0.2);
-    top: 1;
-    min-width: 150px;
-    z-index: 100;
+body {
+    background-color: #EDDA5E;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    color: #5E7D1B;
+    margin: 0;
+    min-height: 100vh;
 }
 
-.music-list a {
-    display: block;
-    padding: 10px;
+/* Header & Navbar */
+.container {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #EDDA5E;
+    padding: 24px 48px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 500;
+    color: #5E7D1B;
     text-decoration: none;
-    color: #276F27;
+    letter-spacing: 0.5px;
 }
 
-.music-list a:hover {
-    background-color: #BBDC12;
-    border-radius: 15px;
+.container ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
 }
 
-.music-link li:hover {
+.container ul li a {
+    text-decoration: none;
+    color: #5E7D1B;
+    font-size: 14px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.container ul li a:hover {
+    background-color: #F4BE38;
+    padding: 10px;
+    border: 3px solid #2D8CFF;
+    border-radius: 20px;
+    transition: background-color 0.6s ease-in-out, padding 0.1s ease-in-out;
+}
+
+/* Pill aktif pada Menu sesuai mockup */
+.container ul li a.active {
+    border: 2px solid #2D8CFF;
+    background-color: rgba(255, 255, 255, 0.15);
+    font-weight: 600;
+}
+
+/* Track List Container */
+.track-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 24px 100px;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Tombol Pil Track */
+.track-pill {
+    position: relative;
+    width: 100%;
+    height: 82px;
+    border: none;
+    border-radius: 999px;
+    /* Gradien olive-cokelat di kiri ke hijau di kanan sesuai gambar */
+    background: linear-gradient(90deg, #8A8127 0%, #71951E 100%);
+    color: #EBC328;
+    font-size: 42px;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.track-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+    filter: brightness(1.04);
+}
+
+.track-pill:active {
+    transform: translateY(0);
+}
+
+/* Indikator status Play/Pause di ujung kanan pil */
+.track-status {
+    position: absolute;
+    right: 36px;
+    font-size: 20px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.track-pill:hover .track-status,
+.track-pill.playing .track-status {
+    opacity: 0.9;
+}
+
+.track-pill.playing {
+    outline: 3px solid #5E7D1B;
+    box-shadow: 0 8px 22px rgba(94, 125, 27, 0.35);
+}
+
+/* Floating Mini Player di bawah layar */
+.mini-player {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #6E8A22;
+    color: #EDDA5E;
+    padding: 12px 24px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 1100;
+    width: 90%;
+    max-width: 540px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.mini-player.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 20px);
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 90px;
+}
+
+#now-playing-title {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+#time-display {
+    font-size: 11px;
+    opacity: 0.85;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+#progress-bar {
+    flex: 1;
+    accent-color: #EDDA5E;
     cursor: pointer;
 }
 
-.music-link:hover .music-list {
-    display: block;
+.player-controls button {
+    background: rgba(237, 218, 94, 0.2);
+    border: none;
+    color: #EDDA5E;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-controls button:hover {
+    background: rgba(237, 218, 94, 0.35);
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 640px) {
+    .container {
+        padding: 16px 20px;
+    }
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .container ul {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .track-pill {
+        height: 68px;
+        font-size: 32px;
+    }
 }

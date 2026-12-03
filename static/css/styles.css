@@ -10,28 +10,97 @@ body {
     flex-direction: column;
     color: #71951E;
     background-color: #EDDA5E;
+    margin: 0;
 }
 
 h1 {
     font-size: 48px;
-    margin-bottom: 0; /* Perkecil jarak bawah h1 (ganti 0 jika ingin menempel rapat) */
+    margin-bottom: 0;
 }
 
 h2 {
     font-size: 20px;
     margin-top: 0;
     margin-bottom: 50px;
-    color: #ABC276;  /* Wajib dinolkan karena h2 punya margin atas bawaan browser */
+    color: #ABC276;
 }
 
+/* =========================================
+   LOADING SCREEN PART
+   ========================================= */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #EDDA5E;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loading-image {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 12px;
+    animation: gentlePulse 2s ease-in-out infinite;
+}
+
+.loading-screen h1 {
+    margin-top: 0;
+    color: #71951E;
+}
+
+.loading-screen p {
+    font-size: 16px;
+    color: #4D6B1D;
+    margin-top: 8px;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+}
+
+/* Efek memudar saat loading selesai */
+.loading-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Langsung hilangkan tanpa kedipan jika user sudah pernah berkunjung */
+html.already-visited .loading-screen {
+    display: none !important;
+}
+
+/* Animasi masuk halus untuk konten utama setelah loading selesai */
+header, main {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+body.content-ready header,
+body.content-ready main {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   BAGIAN HEADER
+   ========================================= */
 .header-container {
     position: sticky;
     top: 0;
     z-index: 100;
     background-color: #EDDA5E;
+    padding: 10px 24px;
 }
 
-.header-container ul{
+.header-container ul {
     display: flex;
     list-style: none;
     gap: 20px;
@@ -59,7 +128,9 @@ h2 {
     border-radius: 20px;
 }
 
-
+/* =========================================
+   BAGIAN MAIN CONTENT
+   ========================================= */
 main {
     padding-left: 70px;
 }
@@ -87,18 +158,19 @@ main {
 
 .main-contain li {
     border-radius: 25px;
+    transition: transform 0.2s ease-in, background-color 0.6s ease-in-out;
 }
 
 .main-contain li a {
     text-decoration: none;
-    color:#4D6B1D;
+    color: #4D6B1D;
+    display: block;
 }
 
 .main-contain li:hover {
     transform: scale(1.07);
     background-color: #f0e59c;
     border: 2px solid #2D8CFF;
-    transition: transform 0.2s ease-in, baskground-color 0.6s ease-in-out;
 }
 
 .main-image {
@@ -109,9 +181,38 @@ main {
     width: 45%;
     max-width: 240px;
     height: auto;
-
 }
 
+/* dropdown content */
+/* dropdown content */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #71951E;
+    padding: 10px;
+    border-radius: 20px;
+    min-width: 100px;
+    box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.5);
+}
+
+.dropdown-menu a {
+    color: #4D6B1D;
+}
+
+.dropdown-menu a:hover {
+    background-color: #F4BE38;
+    padding: 10px;
+    border-radius: 20px;
+    transition: padding 0.2s ease-in-out, background-color 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dropdown1:hover .dropdown-menu {
+    display: block;
+}
+
+/* =========================================
+   RESPONSIF TABLET (Layar <= 768px)
+   ========================================= */
 @media (max-width: 768px) {
     header {
         padding: 14px 24px;
@@ -179,7 +280,6 @@ main {
         max-width: 100%;
     }
 
-    /* Tombol melebar penuh di HP agar mudah ditekan jempol */
     .main-contain ul {
         width: 100%;
     }
@@ -188,7 +288,6 @@ main {
         width: 100%;
     }
 
-    /* Pohon meredup halus di latar belakang agar teks & tombol HP terbaca jelas */
     .main-image {
         max-width: 150px;
         right: -10px;

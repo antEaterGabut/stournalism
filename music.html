@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stornalism — Music</title>
+    <link rel="stylesheet" href="./static/css/music.css">
+    <script src="./static/js/music.js" defer></script>
+</head>
+<body>
+    <!-- Navbar (Sticky) -->
+    <header class="container">
+        <nav class="navbar">
+            <a href="#" class="logo">Stornalism</a>
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="#" class="active">Menu</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><abbr title="fitur belum tersedia"><a href="#">Service</a></abbr></li>
+                <li><abbr title="fitur belum tersedia"><a href="#">Contact</a></abbr></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Daftar Track Musik -->
+    <main class="track-list">
+        <!-- 
+          Ganti atribut data-src dengan path file audio lokalmu, 
+          misal: data-src="assets/music/track1.mp3" 
+        -->
+        <button class="track-pill" data-src="./assets/music/coldPlay.mp3" data-title="Track 1">
+            <span class="track-title">Track 1</span>
+            <span class="track-status">▶</span>
+        </button>
+
+        <button class="track-pill" data-src="" data-freq="329.63" data-title="Track 2">
+            <span class="track-title">Track 2</span>
+            <span class="track-status">▶</span>
+        </button>
+
+        <button class="track-pill" data-src="" data-freq="392.00" data-title="Track 3">
+            <span class="track-title">Track 3</span>
+            <span class="track-status">▶</span>
+        </button>
+
+        <button class="track-pill" data-src="" data-freq="523.25" data-title="Track 4">
+            <span class="track-title">Track 4</span>
+            <span class="track-status">▶</span>
+        </button>
+    </main>
+
+    <!-- Floating Mini Player saat lagu diputar -->
+    <div id="mini-player" class="mini-player hidden">
+        <div class="player-info">
+            <span id="now-playing-title">Track 1</span>
+            <span id="time-display">0:00 / 0:00</span>
+        </div>
+        <div class="player-controls">
+            <input type="range" id="progress-bar" value="0" min="0" max="100" step="1">
+            <button id="toggle-play-btn" title="Play/Pause">⏸</button>
+            <button id="stop-btn" title="Stop">⏹</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

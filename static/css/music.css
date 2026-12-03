@@ -210,6 +210,10 @@ body {
 
 /* Responsif untuk layar HP */
 @media (max-width: 640px) {
+    header {
+        font-size: 13px;
+    }
+
     .container {
         padding: 16px 20px;
     }
@@ -218,7 +222,7 @@ body {
         gap: 12px;
     }
     .container ul {
-        gap: 8px;
+        gap: 8px 6px;
         flex-wrap: wrap;
         justify-content: center;
     }

@@ -170,17 +170,43 @@ body {
 
 @media (max-width: 640px) {
     .container {
-        padding: 16px 20px;
+        padding: 14px 16px;
     }
 
     .navbar {
         flex-direction: column;
+        align-items: flex-start;
         gap: 12px;
     }
 
+    .logo {
+        font-size: 24px;
+    }
+
     .container ul {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;          /* Paksa tetap 1 baris */
+        overflow-x: auto;           /* Bisa digeser ke samping jika layar kecil */
+        justify-content: flex-start;
         gap: 8px;
-        flex-wrap: wrap;
-        justify-content: center;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;      /* Sembunyikan scrollbar di Firefox */
+    }
+
+    .container ul::-webkit-scrollbar {
+        display: none;              /* Sembunyikan scrollbar di Chrome/Safari */
+    }
+
+    .container ul li {
+        flex-shrink: 0;             /* Cegah teks menu gepeng/terpotong */
+    }
+
+    .container ul li a {
+        display: inline-block;
+        font-size: 13px;
+        padding: 6px 14px;
+        white-space: nowrap;        /* Teks menu tidak turun baris */
     }
 }
